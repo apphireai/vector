@@ -1,0 +1,5 @@
+# Copy to .dev.vars and fill in. In production: wrangler secret put <VAR_NAME>
+BACKEND_API_URL=http://localhost:8080
+BACKEND_AI_URL=http://localhost:8001
+# Local: http://localhost:4321 | Dev: https://dev.apphire.pages.dev | Prod: https://apphire.pages.dev
+ALLOWED_ORIGIN=http://localhost:4321
