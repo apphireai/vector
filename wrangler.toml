@@ -1,0 +1,12 @@
+name = "apphire-gateway"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+BACKEND_API_URL = "http://apphire-api-container"
+BACKEND_AI_URL = "http://apphire-ai-container"
+ALLOWED_ORIGIN = "https://apphire.pages.dev"
+
+# Override for local dev:
+# wrangler dev --var BACKEND_API_URL:http://localhost:8080
