@@ -10,3 +10,11 @@ ALLOWED_ORIGIN = "https://apphire.pages.dev"
 
 # Override for local dev:
 # wrangler dev --var BACKEND_API_URL:http://localhost:8080
+
+[env.dev]
+name = "apphire-gateway-dev"
+vars = { ALLOWED_ORIGIN = "https://dev.apphire.pages.dev", BACKEND_API_URL = "http://apphire-api-container", BACKEND_AI_URL = "http://apphire-ai-container" }
+
+[env.production]
+name = "apphire-gateway"
+vars = { ALLOWED_ORIGIN = "https://apphire.pages.dev", BACKEND_API_URL = "http://apphire-api-container", BACKEND_AI_URL = "http://apphire-ai-container" }
