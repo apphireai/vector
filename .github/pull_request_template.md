@@ -1,13 +1,17 @@
-## What changed
+## What
+
+<!-- One sentence: what does this PR do? -->
 
 ## Why
 
-## How to test
-- [ ] `npm run dev` works locally
-- [ ] Routes proxy correctly to both backends
-- [ ] CORS headers present on preflight
+<!-- Why is this change needed? Link issue if applicable. Closes #__ -->
+
+## How
+
+<!-- Brief description of the approach. Skip if obvious from the diff. -->
 
 ## Checklist
-- [ ] No hardcoded URLs (use env vars)
-- [ ] CLAUDE.md updated if routing changed
-- [ ] wrangler.toml vars documented
+
+- [ ] Tested locally
+- [ ] No secrets or credentials in code
+- [ ] CI passes
