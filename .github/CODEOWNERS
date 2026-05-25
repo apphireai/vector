@@ -1,0 +1,5 @@
+# Platform owns the gateway entirely
+* @apphireai/platform
+
+# Admins as fallback
+* @apphireai/admins
