@@ -1,8 +1,8 @@
-# vector
+# apphire-gateway
 
 > Apphire's edge gateway. Every request passes through here first.
 
-Hono.js Worker that sits in front of core and cortex. Handles routing, auth token forwarding, CORS, and rate limiting — all at the edge before a request ever reaches the backend.
+Hono.js Worker that sits in front of apphire-api and apphire-ai. Handles routing, CORS, and header forwarding at the edge.
 
 ## Stack
 
@@ -10,23 +10,19 @@ Hono.js Worker that sits in front of core and cortex. Handles routing, auth toke
 |-------|------|
 | Runtime | Cloudflare Workers |
 | Framework | Hono.js (TypeScript) |
-| Responsibilities | Routing, CORS, rate limiting, header forwarding |
-
-## What it does
-
-- Routes `/api/*` to [core](https://github.com/apphireai/core)
-- Routes `/ai/*` to [cortex](https://github.com/apphireai/cortex)
-- Forwards Firebase `Authorization` headers downstream
-- Enforces CORS policies
-- Global rate limiting per IP
+| Responsibilities | Routing, CORS, header forwarding |
 
 ## Structure
 
 ```
 src/
-├── index.ts           # Worker entry, route table
-├── middleware/        # CORS, rate limit, auth forward
-└── types/
+├── index.ts           # Worker entry, route registration
+├── types.ts           # Env interface
+├── middleware/
+│   └── cors.ts        # CORS handler
+└── routes/
+    ├── api.ts         # Proxy /api/* → apphire-api
+    └── ai.ts          # Proxy /ai/* → apphire-ai
 ```
 
 ## Local Development
@@ -44,4 +40,4 @@ npm run deploy
 
 ---
 
-Part of the [Apphire](https://github.com/apphireai) platform. Sits between [prism](https://github.com/apphireai/prism) and all backend services.
+Part of the [Apphire](https://github.com/apphireai) platform. Sits between [apphire-web](https://github.com/apphireai/prism) and all backend services.

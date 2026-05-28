@@ -1,30 +1,20 @@
 # apphire-gateway
 
-Cloudflare Worker that acts as the stable API gateway for all Apphire services. The frontend always hits this Worker — backend URLs are env vars, so switching from Cloudflare Containers → Fly.io → Raspberry Pi is one command.
+TypeScript Cloudflare Worker — CORS + reverse proxy for Apphire.
 
 ## Run locally
 ```bash
 npm install
-npm run dev   # http://localhost:8787
-# Override backend: wrangler dev --var BACKEND_API_URL:http://localhost:8080
+npm run dev   # http://localhost:8786
 ```
 
-## Deploy
-```bash
-npm run deploy   # → apphire-gateway.workers.dev
-```
+## Key env vars (wrangler.toml [vars])
+- `BACKEND_API_URL` — apphire-api origin
+- `BACKEND_AI_URL` — apphire-ai origin
+- `ALLOWED_ORIGIN` — allowed CORS origin (e.g. https://apphire.pages.dev)
 
-## Switch backends (zero downtime)
-```bash
-wrangler secret put BACKEND_API_URL   # paste new URL, hit enter
-wrangler secret put BACKEND_AI_URL    # paste new URL, hit enter
-wrangler deploy                       # live in seconds
-```
-
-## Route map
-- `/api/*` → apphire-api (Go/Gin REST API)
-- `/ai/*` → apphire-ai (Python/FastAPI AI worker)
-- `/health` → gateway health check
-
-## Architecture note
-This Worker is intentionally thin — no business logic here. CORS, routing, and header passthrough only. All logic lives in the backend services.
+## Architecture
+- All traffic enters through this gateway before reaching apphire-api or apphire-ai.
+- `/api/*` → apphire-api, `/ai/*` → apphire-ai.
+- CORS is handled in `src/middleware/cors.ts`.
+- Authorization headers are forwarded as-is — auth verification happens in apphire-api.
